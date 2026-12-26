@@ -1,0 +1,11 @@
+{
+  "name": "ZamKazy Creator Desk",
+  "short_name": "ZamKazy Desk",
+  "description": "Plan stories, manage characters and build AI video prompts.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#0a1020",
+  "orientation": "portrait",
+  "icons": []
+}

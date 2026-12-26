@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<meta name="description" content="ZamKazy Creator Desk - plan stories, manage characters and build video prompts.">
+<link rel="manifest" href="manifest.json">
+<title>ZamKazy Creator Desk</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2b;--panel2:#172238;--gold:#e0b85b;--gold2:#f3d991;--text:#f4f6fb;--muted:#aab5c8;--line:#29364d;--green:#72d6a0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#080d19,#0c1424 65%,#080d19);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:18px 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080d19f2;backdrop-filter:blur(12px);z-index:5}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--gold2),#a77a27);display:grid;place-items:center;color:#101827;font-weight:900;font-size:19px;box-shadow:0 5px 20px #d6aa4933}
+.brand{font-size:15px;font-weight:850;letter-spacing:1.4px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:2px}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}
+h1{font-size:25px;line-height:1.18;margin:8px 0}.sub{color:var(--muted);line-height:1.5}
+.hero{background:radial-gradient(circle at 90% 10%,#314568 0,#17253e 35%,#111a2b 75%);border:1px solid #34425c;border-radius:22px;padding:21px;margin-bottom:20px}
+.eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:1.7px}
+.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#101827;font-weight:800}
+.btn.secondary{background:#202d43;color:var(--text);border:1px solid #34445e}.btn.ghost{background:transparent;color:var(--gold2);border:1px solid #776136}
+.btn.small{padding:8px 11px;font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-title h2{font-size:16px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile,.card{background:linear-gradient(145deg,#152139,#101827);border:1px solid var(--line);border-radius:17px;padding:15px}
+.tile .ico{font-size:23px}.tile h3{font-size:14px;margin:9px 0 4px}.tile p{font-size:12px;color:var(--muted);line-height:1.4;margin:0}
+.card{margin:10px 0}.card h3{margin:0 0 6px;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a1020f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:8}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;min-width:52px}
+nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--gold2)}
+label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px}
+input,textarea,select{width:100%;background:#0b1322;border:1px solid #34425b;border-radius:11px;padding:12px;color:var(--text);outline:none}
+textarea{min-height:95px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.output{white-space:pre-wrap;background:#0a1220;border:1px solid #34425b;border-radius:12px;padding:13px;line-height:1.55;color:#e9edf6;margin-top:12px;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:12px}.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:#29364d;color:var(--gold2);font-size:11px;font-weight:700}
+.empty{text-align:center;padding:28px 15px;color:var(--muted)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center}.item p{margin:4px 0;color:var(--muted);font-size:12px}
+.hidden{display:none!important}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:85px;background:#24344c;color:white;padding:10px 15px;border-radius:12px;z-index:20;box-shadow:0 6px 25px #0008}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Z</div><div class="brand">ZAMKAZY<small>CREATOR DESK</small></div><span style="margin-left:auto" class="tag">V1.0 • OFFLINE</span></header>
+<main>
+<section id="home" class="view">
+ <div class="hero"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Turn your ideas into stories.</h1><p class="sub">Plan episodes, keep characters consistent and organise your AI video prompts — all in one place.</p><div class="actions"><button class="btn" onclick="newProject()">＋ New project</button><button class="btn secondary" onclick="show('prompts')">Build a prompt</button></div></div>
+ <div class="section-title"><h2>Creative tools</h2><span class="muted">Choose a workspace</span></div>
+ <div class="grid">
+  <button class="tile" onclick="show('stories')" style="text-align:left;color:inherit"><div class="ico">✍️</div><h3>Story Studio</h3><p>Shape ideas into story outlines and scripts.</p></button>
+  <button class="tile" onclick="show('characters')" style="text-align:left;color:inherit"><div class="ico">🎭</div><h3>Character Vault</h3><p>Save reusable character descriptions.</p></button>
+  <button class="tile" onclick="show('prompts')" style="text-align:left;color:inherit"><div class="ico">🎬</div><h3>Prompt Studio</h3><p>Build clear, separate video clip prompts.</p></button>
+  <button class="tile" onclick="show('voices')" style="text-align:left;color:inherit"><div class="ico">🎙️</div><h3>Voice Bible</h3><p>Keep each character's voice instructions.</p></button>
+  <button class="tile" onclick="show('social')" style="text-align:left;color:inherit"><div class="ico">📣</div><h3>Social Assistant</h3><p>Prepare titles, descriptions and hashtags.</p></button>
+  <button class="tile" onclick="show('projects')" style="text-align:left;color:inherit"><div class="ico">📁</div><h3>My Projects</h3><p>Return to saved creative work.</p></button>
+ </div>
+ <div class="section-title"><h2>Recent projects</h2><button class="btn ghost small" onclick="show('projects')">View all</button></div>
+ <div id="recent"></div>
+</section>
+
+<section id="projects" class="view hidden">
+ <div class="eyebrow">YOUR WORK</div><h1>My Projects</h1><p class="sub">Your projects are saved on this device.</p>
+ <button class="btn" onclick="newProject()">＋ Create project</button><div id="projectList"></div>
+</section>
+
+<section id="stories" class="view hidden">
+ <div class="eyebrow">IDEA DEVELOPMENT</div><h1>Story Studio</h1><p class="sub">Use this guided worksheet to shape a story. This first version uses templates and saves your writing locally; it does not call an AI service.</p>
+ <label>Story title</label><input id="storyTitle" placeholder="e.g. The Missing Promise">
+ <div class="field-row"><div><label>Genre</label><select id="genre"><option>Life lesson</option><option>Comedy</option><option>Superhero</option><option>Drama</option><option>Mystery</option><option>Animation</option><option>Motivational</option></select></div><div><label>Format</label><select id="format"><option>YouTube Short</option><option>Short episode</option><option>Long video</option></select></div></div>
+ <label>Main idea</label><textarea id="storyIdea" placeholder="What happens in your story?"></textarea>
+ <label>Main character</label><input id="storyCharacter" placeholder="Who is the story about?">
+ <label>Lesson or message</label><input id="storyLesson" placeholder="What should viewers learn?">
+ <button class="btn" style="width:100%;margin-top:14px" onclick="makeOutline()">Create story outline</button>
+ <div id="storyOutput"></div>
+</section>
+
+<section id="characters" class="view hidden">
+ <div class="eyebrow">REUSABLE CHARACTER PROFILES</div><h1>Character Vault</h1><p class="sub">Save the details that should stay consistent from clip to clip.</p>
+ <label>Character name</label><input id="charName" placeholder="Character name">
+ <label>Appearance</label><textarea id="charLook" placeholder="Age range, facial features, hair, build and other visual details."></textarea>
+ <label>Clothing and accessories</label><textarea id="charClothes" placeholder="Outfit, colours and accessories."></textarea>
+ <label>Personality</label><textarea id="charPersonality" placeholder="How does this character behave?"></textarea>
+ <label>Continuity notes</label><textarea id="charNotes" placeholder="Details that must not change between scenes."></textarea>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="saveCharacter()">Save character</button>
+ <div class="section-title"><h2>Saved characters</h2></div><div id="characterList"></div>
+</section>
+
+<section id="prompts" class="view hidden">
+ <div class="eyebrow">VIDEO CLIP BUILDER</div><h1>Prompt Studio</h1><p class="sub">Build one focused clip at a time. Copy the result into your video generator.</p>
+ <label>Project or episode</label><input id="clipProject" placeholder="e.g. Mr. Banda's Classroom – Episode 1">
+ <div class="field-row"><div><label>Clip number</label><input id="clipNumber" type="number" min="1" value="1"></div><div><label>Duration</label><select id="clipDuration"><option>8 seconds</option><option>10 seconds</option><option>15 seconds</option><option>20 seconds</option></select></div></div>
+ <label>Character / subject</label><input id="clipCharacter" placeholder="Name and key appearance details">
+ <label>Location and action</label><textarea id="clipAction" placeholder="Where are we, and what happens in this clip?"></textarea>
+ <label>Dialogue</label><textarea id="clipDialogue" placeholder="Write exact spoken words, or leave blank."></textarea>
+ <label>Camera and visual style</label><textarea id="clipCamera" placeholder="e.g. medium shot, slow push-in, realistic cinematic lighting"></textarea>
+ <label>Sound and subtitles</label><input id="clipSound" placeholder="e.g. quiet classroom ambience; subtitles on">
+ <button class="btn" style="width:100%;margin-top:13px" onclick="buildPrompt()">Build video prompt</button><div id="promptOutput"></div>
+</section>
+
+<section id="voices" class="view hidden">
+ <div class="eyebrow">CHARACTER VOICE GUIDE</div><h1>Voice Bible</h1><p class="sub">Store repeatable voice directions. These are written instructions for your video tool, not voice cloning.</p>
+ <label>Character name</label><input id="voiceName" placeholder="Character name">
+ <div class="field-row"><div><label>Accent / language</label><input id="voiceAccent" placeholder="e.g. Zambian English"></div><div><label>Voice quality</label><input id="voiceQuality" placeholder="e.g. warm, deep"></div></div>
+ <label>Speaking pace and delivery</label><textarea id="voiceDelivery" placeholder="e.g. measured pace, clear pronunciation, confident delivery."></textarea>
+ <label>Personality in speech</label><textarea id="voicePersonality" placeholder="How should the character sound emotionally?"></textarea>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="saveVoice()">Save voice profile</button><div class="section-title"><h2>Saved voice profiles</h2></div><div id="voiceList"></div>
+</section>
+
+<section id="social" class="view hidden">
+ <div class="eyebrow">PUBLISHING PREPARATION</div><h1>Social Assistant</h1><p class="sub">Create a simple publishing pack for your next video.</p>
+ <label>Video topic or story title</label><input id="socialTopic" placeholder="What is your video about?">
+ <label>Channel / brand</label><input id="socialBrand" value="ZamKazy Entertainment">
+ <label>Platform</label><select id="socialPlatform"><option>YouTube Shorts</option><option>Facebook Reels</option><option>TikTok</option></select>
+ <label>Key message</label><textarea id="socialMessage" placeholder="What should viewers take away?"></textarea>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="socialPack()">Create publishing pack</button><div id="socialOutput"></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Home</button>
+ <button data-page="stories" onclick="show('stories')"><b>✎</b>Stories</button>
+ <button data-page="characters" onclick="show('characters')"><b>♟</b>Characters</button>
+ <button data-page="prompts" onclick="show('prompts')"><b>▣</b>Prompts</button>
+ <button data-page="projects" onclick="show('projects')"><b>▤</b>Projects</button>
+</nav>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='zamkazy_creator_desk_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"projects":[],"characters":[],"voices":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);renderAll()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2100)}
+function copyText(id){let t=document.getElementById(id).innerText;navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard')).catch(()=>toast('Select and copy the text manually'))}
+function newProject(){let name=prompt('Enter your project name:');if(!name||!name.trim())return;data.projects.unshift({id:Date.now(),name:name.trim(),created:new Date().toLocaleDateString(),notes:''});save();show('projects');toast('Project saved')}
+function renderAll(){
+ const recent=document.getElementById('recent'),list=document.getElementById('projectList');
+ const projectHTML=p=>`<div class="card item"><div><h3>${esc(p.name)}</h3><p>Created ${esc(p.created)}</p></div><button class="btn secondary small" onclick="editProject(${p.id})">Open</button></div>`;
+ recent.innerHTML=data.projects.length?data.projects.slice(0,3).map(projectHTML).join(''):'<div class="empty">No projects yet. Create your first project.</div>';
+ list.innerHTML=data.projects.length?data.projects.map(projectHTML).join(''):'<div class="empty">Your saved projects will appear here.</div>';
+ document.getElementById('characterList').innerHTML=data.characters.length?data.characters.map((c,i)=>`<div class="card"><div class="item"><h3>${esc(c.name)}</h3><button class="btn ghost small" onclick="deleteItem('characters',${i})">Delete</button></div><p class="muted">${esc(c.look)}</p><div class="output">${esc(c.clothes)}\n${esc(c.personality)}\nContinuity: ${esc(c.notes)}</div></div>`).join(''):'<div class="empty">No characters saved yet.</div>';
+ document.getElementById('voiceList').innerHTML=data.voices.length?data.voices.map((v,i)=>`<div class="card"><div class="item"><h3>${esc(v.name)}</h3><button class="btn ghost small" onclick="deleteItem('voices',${i})">Delete</button></div><p class="muted">${esc(v.accent)} • ${esc(v.quality)}</p><div class="output">${esc(v.delivery)}\n${esc(v.personality)}</div></div>`).join(''):'<div class="empty">No voice profiles saved yet.</div>';
+}
+function editProject(id){let p=data.projects.find(x=>x.id===id);if(!p)return;let n=prompt('Rename project:',p.name);if(n&&n.trim()){p.name=n.trim();save();toast('Project updated')}}
+function deleteItem(type,i){if(confirm('Delete this saved item?')){data[type].splice(i,1);save();toast('Deleted')}}
+function saveCharacter(){let c={name:val('charName'),look:val('charLook'),clothes:val('charClothes'),personality:val('charPersonality'),notes:val('charNotes')};if(!c.name){toast('Enter a character name first');return}data.characters.push(c);save();['charName','charLook','charClothes','charPersonality','charNotes'].forEach(id=>document.getElementById(id).value='');toast('Character saved')}
+function saveVoice(){let v={name:val('voiceName'),accent:val('voiceAccent'),quality:val('voiceQuality'),delivery:val('voiceDelivery'),personality:val('voicePersonality')};if(!v.name){toast('Enter a character name first');return}data.voices.push(v);save();['voiceName','voiceAccent','voiceQuality','voiceDelivery','voicePersonality'].forEach(id=>document.getElementById(id).value='');toast('Voice profile saved')}
+function val(id){return document.getElementById(id).value.trim()}
+function makeOutline(){let title=val('storyTitle'),idea=val('storyIdea'),who=val('storyCharacter'),lesson=val('storyLesson');if(!title||!idea){toast('Add a title and main idea');return}let out=`STORY: ${title}\nGENRE: ${val('genre')}\nFORMAT: ${val('format')}\n\nMAIN CHARACTER\n${who||'To be decided'}\n\nCORE IDEA\n${idea}\n\nSTORY STRUCTURE\n1. HOOK: Open with an intriguing moment or question.\n2. SETUP: Introduce the character, setting and problem.\n3. DEVELOPMENT: Show the choices and consequences.\n4. TURNING POINT: Reveal new information or raise the stakes.\n5. ENDING: Resolve the main conflict with a memorable final moment.\n\nMESSAGE\n${lesson||'To be decided'}\n\nNEXT STEP: Expand each section into scenes and dialogue.`;document.getElementById('storyOutput').innerHTML=`<div class="output" id="storyResult">${esc(out)}</div><button class="btn secondary small" style="margin-top:9px" onclick="copyText('storyResult')">Copy outline</button>`}
+function buildPrompt(){let project=val('clipProject'),num=val('clipNumber'),dur=val('clipDuration'),character=val('clipCharacter'),action=val('clipAction');if(!action){toast('Describe what happens in the clip');return}let out=`PROJECT: ${project||'Untitled project'}\nCLIP ${num||1} — ${dur}\n\nCHARACTER CONTINUITY:\n${character||'Use the saved character reference supplied by the creator.'}\n\nSCENE AND ACTION:\n${action}\n\nDIALOGUE:\n${val('clipDialogue')||'No dialogue.'}\n\nCAMERA AND VISUAL STYLE:\n${val('clipCamera')||'Use clear cinematic framing and consistent lighting.'}\n\nSOUND AND SUBTITLES:\n${val('clipSound')||'Natural scene ambience; subtitles as required.'}\n\nCONTINUITY RULE: Keep character appearance, clothing, voice and location consistent with the supplied references.`;document.getElementById('promptOutput').innerHTML=`<div class="output" id="promptResult">${esc(out)}</div><button class="btn secondary small" style="margin-top:9px" onclick="copyText('promptResult')">Copy prompt</button>`}
+function socialPack(){let topic=val('socialTopic');if(!topic){toast('Enter your video topic');return}let brand=val('socialBrand')||'ZamKazy',platform=val('socialPlatform'),msg=val('socialMessage');let out=`TITLE IDEAS\n1. ${topic}: The Story You Need to Hear\n2. One Decision Changed Everything | ${topic}\n3. The Truth Behind ${topic}\n\nSHORT DESCRIPTION\n${topic}. ${msg?msg+' ':''}Watch, reflect and share your thoughts.\n\nBRAND\n${brand}\n\nHASHTAG IDEAS\n#${brand.replace(/[^a-z0-9]/gi,'')} #AfricanStories #LifeLessons #Storytime #${platform.replace(/[^a-z0-9]/gi,'')}\n\nPINNED COMMENT IDEA\nWhat would you have done in this situation? Share your thoughts below.`;document.getElementById('socialOutput').innerHTML=`<div class="output" id="socialResult">${esc(out)}</div><button class="btn secondary small" style="margin-top:9px" onclick="copyText('socialResult')">Copy publishing pack</button>`}
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script>
+</body></html>
